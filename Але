@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zombie Parkour 3D</title>
+    <script src="https://cdn.babylonjs.com/babylon.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background: #111; }
+        canvas { width: 100vw; height: 100vh; display: block; }
+        #ui { position: absolute; top: 10px; left: 10px; color: white; font-family: Arial; }
+        .btn { 
+            position: absolute; bottom: 20px; 
+            width: 80px; height: 80px; background: rgba(255,255,255,0.2); 
+            border-radius: 50%; color: white; font-size: 24px;
+        }
+        #jumpBtn { left: 20px; }
+        #leftBtn { left: 120px; }
+        #rightBtn { right: 120px; }
+        #runBtn { right: 20px; }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas"></canvas>
+    <div id="ui">Score: <span id="score">0</span></div>
+    <button class="btn" id="jumpBtn">Jump</button>
+    <button class="btn" id="leftBtn">←</button>
+    <button class="btn" id="rightBtn">→</button>
+    <button class="btn" id="runBtn">Run</button>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const engine = new BABYLON.Engine(canvas, true);
+        let scene, player, zombies = [], score = 0;
+        let keys = { jump: false, left: false, right: false, run: false };
+
+        // Создаем сцену
+        function createScene() {
+            scene = new BABYLON.Scene(engine);
+            
+            // Камера (для телефона - свободный вид)
+            const camera = new BABYLON.FreeCamera("camera", new BABYLON.Vector3(0, 5, -10), scene);
+            camera.setTarget(BABYLON.Vector3.Zero());
+            
+            // Освещение
+            const light = new BABYLON.HemisphericLight("light", new BABYLON.Vector3(0, 1, 0), scene);
+            
+            // Пол с текстурой травы
+            const ground = BABYLON.MeshBuilder.CreateGround("ground", {width: 50, height: 50}, scene);
+            const groundMat = new BABYLON.StandardMaterial("groundMat", scene);
+            groundMat.diffuseTexture = new BABYLON.Texture("https://assets.babylonjs.com/environments/valleygrass.png", scene);
+            ground.material = groundMat;
+            
+            // Игрок (куб)
+            player = BABYLON.MeshBuilder.CreateBox("player", {size: 1}, scene);
+            player.position.y = 0.5;
+            const playerMat = new BABYLON.StandardMaterial("playerMat", scene);
+            playerMat.diffuseColor = new BABYLON.Color3(0, 0, 1); // Синий
+            player.material = playerMat;
+            
+            // Зомби с текстурой
+            for(let i=0; i<5; i++) {
+                const zombie = BABYLON.MeshBuilder.CreateBox("zombie"+i, {size: 1}, scene);
+                zombie.position.x = Math.random()*10 -5;
+                zombie.position.z = Math.random()*10 -5;
+                zombie.position.y = 0.5;
+                const zombieMat = new BABYLON.StandardMaterial("zombieMat"+i, scene);
+                zombieMat.diffuseColor = new BABYLON.Color3(0.5, 0.2, 0.2); // Красноватый
+                zombie.material = zombieMat;
+                zombies.push(zombie);
+            }
+            
+            return scene;
+        }
+
+        // Управление с телефона
+        function setupMobileControls() {
+            document.getElementById('jumpBtn').addEventListener('touchstart', () => keys.jump = true);
+            document.getElementById('jumpBtn').addEventListener('touchend', () => keys.jump = false);
+            document.getElementById('leftBtn').addEventListener('touchstart', () => keys.left = true);
+            document.getElementById('leftBtn').addEventListener('touchend', () => keys.left = false);
+            document.getElementById('rightBtn').addEventListener('touchstart', () => keys.right = true);
+            document.getElementById('rightBtn').addEventListener('touchend', () => keys.right = false);
+            document.getElementById('runBtn').addEventListener('touchstart', () => keys.run = true);
+            document.getElementById('runBtn').addEventListener('touchend', () => keys.run = false);
+        }
+
+        // Игровой цикл
+        function gameLoop() {
+            scene.registerBeforeRender(() => {
+                // Движение игрока
+                if(keys.left) player.position.x -= 0.1;
+                if(keys.right) player.position.x += 0.1;
+                if(keys.run) player.position.z -= 0.2;
+                if(keys.jump && player.position.y <= 0.5) player.position.y += 0.3;
+                else if(player.position.y > 0.5) player.position.y -= 0.05;
+                
+                // Движение зомби
+                zombies.forEach(z => {
+                    z.position.z += 0.05;
+                    if(z.position.z > 10) {
+                        z.position.z = -10;
+                        z.position.x = Math.random()*10 -5;
+                        score++;
+                        document.getElementById('score').textContent = score;
+                    }
+                });
+            });
+        }
+
+        // Запуск игры
+        const scene = createScene();
+        setupMobileControls();
+        gameLoop();
+
+        engine.runRenderLoop(() => scene.render());
+        window.addEventListener('resize', () => engine.resize());
+    </script>
+</body>
+</html>

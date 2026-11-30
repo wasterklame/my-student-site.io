@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Заказ</title>
+		<link rel="stylesheet" type="text/css" href="style.css">
+ <div id="menu"><script language="JavaScript" src="menu.js" type="text/javascript"></script></div>
+
+</head>
+<body>
+
+    <h3>Заказ</h3>
+    Покупатель: <input type="text" id="client"><br><br>
+    Дата: <input type="date" id="date"><br><br>
+    Товар: <input type="text" id="item"><br><br>
+    Цена: <input type="number" id="price"><br><br>
+    Количество: <input type="number" id="qty"><br><br>
+    
+    <button onclick="add()">Добавить</button>
+    <br><br>
+
+    <table border="1" id="tbl">
+        <tr>
+            <th>Покупатель</th>
+            <th>Дата</th>
+            <th>Товар</th>
+            <th>Цена</th>
+            <th>Кол-во</th>
+            <th>Сумма</th>
+        </tr>
+    </table>
+
+    <h3>Итого: <span id="total">0</span></h3>
+
+    <script>
+        let allSum = 0;
+
+        function add() {
+            let c = document.getElementById('client').value;
+            let d = document.getElementById('date').value;
+            let i = document.getElementById('item').value;
+            let p = document.getElementById('price').value;
+            let q = document.getElementById('qty').value;
+
+            let sum = p * q;
+            allSum = allSum + sum;
+
+            document.getElementById('tbl').innerHTML += 
+                `<tr><td>${c}</td><td>${d}</td><td>${i}</td><td>${p}</td><td>${q}</td><td>${sum}</td></tr>`;
+
+            document.getElementById('total').innerText = allSum;
+        }
+    </script>
+
+</body>
+</html>

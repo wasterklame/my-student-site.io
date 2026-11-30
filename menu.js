@@ -19,7 +19,9 @@ document.write(
 	' ' +
     '<button onclick="location.href=\'kub.html\'">куб</button>' +
 		' ' +
-    '<button onclick="location.href=\'svet.html\'">светофор</button>'
+    '<button onclick="location.href=\'svet.html\'">светофор</button>' +
+			' ' +
+    '<button onclick="location.href=\'form.html\'">формы</button>'
 );
 
 

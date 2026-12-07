@@ -23,7 +23,9 @@ document.write(
 			' ' +
     '<button onclick="location.href=\'form.html\'">формы</button>' +
 				' ' +
-    '<button onclick="location.href=\'slide.html\'">слайды</button>'
+    '<button onclick="location.href=\'slide.html\'">слайды</button>' +
+					' ' +
+    '<button onclick="location.href=\'mine.html\'">чтото</button>'
 );
 
 

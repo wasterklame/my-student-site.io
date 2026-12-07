@@ -4,66 +4,40 @@
 <meta charset="utf-8">
 		<link rel="stylesheet" type="text/css" href="style.css">
  <div id="menu"><script language="JavaScript" src="menu.js" type="text/javascript"></script></div>
-<title>гта са загрузка</title>
+<title>слайд шоу</title>
+
+</style>
 </head>
 <body onload="start()">
 
-  <div class="knopki">
-    <button onclick="pokazat('s1')">s1</button>
-    <button onclick="pokazat('s2')">s2</button>
-    <button onclick="pokazat('s3')">s3</button>
-  </div>
-
   <div id="s1" class="slide" style="display: block;">
-    <img class="kartinka" src="s1.jpg">
-    <div class="poloska">
-      <div class="zagruzka"><div id="p1" class="polzunok"></div></div>
-    </div>
+    <img src="s1.jpg">
   </div>
 
   <div id="s2" class="slide">
-    <img class="kartinka" src="s2.jpg">
-    <div class="poloska">
-      <div class="zagruzka"><div id="p2" class="polzunok"></div></div>
-    </div>
+    <img src="s2.jpg">
   </div>
 
   <div id="s3" class="slide">
-    <img class="kartinka" src="s3.jpg">
-    <div class="poloska">
-      <div class="zagruzka"><div id="p3" class="polzunok"></div></div>
-    </div>
+    <img src="s3.jpg">
   </div>
 
 <script>
   var nomer = 1;
-  var procent = 0;
-
-  function pokazat(id) {
-    document.getElementById('s1').style.display = 'none';
-    document.getElementById('s2').style.display = 'none';
-    document.getElementById('s3').style.display = 'none';
-
-    document.getElementById(id).style.display = 'block';
-  }
 
   function start() {
     setInterval(function() {
-      procent = procent + 2;
-      
-      document.getElementById('p1').style.width = procent + '%';
-      document.getElementById('p2').style.width = procent + '%';
-      document.getElementById('p3').style.width = procent + '%';
+      document.getElementById('s1').style.display = 'none';
+      document.getElementById('s2').style.display = 'none';
+      document.getElementById('s3').style.display = 'none';
 
-      if (procent >= 100) {
-        procent = 0;
-        nomer = nomer + 1;
-        if (nomer > 3) {
-          nomer = 1;
-        }
-        pokazat('s' + nomer);
+      nomer = nomer + 1;
+      if (nomer > 3) {
+        nomer = 1;
       }
-    }, 100);
+
+      document.getElementById('s' + nomer).style.display = 'block';
+    }, 2000);
   }
 </script>
 

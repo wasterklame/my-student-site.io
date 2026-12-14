@@ -25,7 +25,9 @@ document.write(
 				' ' +
     '<button onclick="location.href=\'slide.html\'">слайды</button>' +
 					' ' +
-    '<button onclick="location.href=\'mine.html\'">чтото</button>'
+    '<button onclick="location.href=\'mine.html\'">чтото</button>' +
+						' ' +
+    '<button onclick="location.href=\'14-12.html\'">14.12</button>'
 );
 
 

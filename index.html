@@ -8,6 +8,34 @@
     <title>Домашняя страница студента</title>
 	<link rel="stylesheet" type="text/css" href="style.css">
  <div id="menu"><script language="JavaScript" src="menu.js" type="text/javascript"></script></div>
+     <style>
+        body {
+            background-color: white;
+            color: black;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .box {
+            border: 1px solid gray;
+            padding: 15px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+        }
+        button {
+            padding: 10px 15px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        /* Тёмная тема */
+        body.dark {
+            background-color: #222222;
+            color: white;
+        }
+        body.dark .box {
+            background-color: #333333;
+            border-color: #555555;
+        }
+    </style>
 
 
 </head>
@@ -16,7 +44,7 @@
 <header>
         <h1>Добро пожаловать на мой  сайт!</h1>
 </header>
-
+<button onclick="smenaTemi()">Сменить тему</button>
         <a href="https://slobkoll.ru" target="_blank">Сайт Слободской колледж педагогики и социальных отношений</a>
     <main>  
             <img src="фото.jpg" alt="Фото студента">
@@ -26,6 +54,7 @@
         <a href="http://htmlbook.ru">Самоучитель CSS</a><br>
         <a href="http://htmlbook.ru">Справочник CSS</a>
     </div>
+	   
             <div>
                 <h2>Семиколенных Антон Анатольевич</h2>
                 <p>Привет! </p>
@@ -42,6 +71,11 @@
                 <li>Пишу репчинку.</li>
 				<li>Пишу биточки.</li>
             </ul>
+    <script>
+        function smenaTemi() {
+            document.body.classList.toggle("dark");
+        }
+    </script>
 
 	<div class="box">
     </main>

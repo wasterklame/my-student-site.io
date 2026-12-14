@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Задание 2</title>
+		<link rel="stylesheet" type="text/css" href="style.css">
+ <div id="menu"><script language="JavaScript" src="menu.js" type="text/javascript"></script></div>
+</head>
+<body>
+
+    <table border="1">
+        <!-- 1 ряд -->
+        <tr>
+            <td><img src="ft1.jpg" width="120" height="120" onclick="smena(this, 'ft1.jpg', 'ft5.jpg')"></td>
+            <td><img src="ft6.png" width="120" height="120" onclick="smena(this, 'ft6.png', 'ft7.png')"></td>
+            <td><img src="ft8.jpg" width="120" height="120" onclick="smena(this, 'ft8.jpg', 'ft9.jpg')"></td>
+            <td><img src="ft10.jpg" width="120" height="120" onclick="smena(this, 'ft10.jpg', 'ft11.jpg')"></td>
+        </tr>
+        <!-- 2 ряд -->
+        <tr>
+            <td><img src="ft12.jpg" width="120" height="120" onclick="smena(this, 'ft12.jpg', 'ft13.jpg')"></td>
+            <td><img src="ft14.jpg" width="120" height="120" onclick="smena(this, 'ft14.jpg', 'ft15.jpg')"></td>
+            <td><img src="ft16.jpg" width="120" height="120" onclick="smena(this, 'ft16.jpg', 'ft17.jpg')"></td>
+            <td><img src="ft18.jpg" width="120" height="120" onclick="smena(this, 'ft18.jpg', 'ft19.jpg')"></td>
+        </tr>
+        <!-- 3 ряд -->
+        <tr>
+            <td><img src="ft20.jpg" width="120" height="120" onclick="smena(this, 'ft20.jpg', 'ft21.jpg')"></td>
+            <td><img src="ft22.jpg" width="120" height="120" onclick="smena(this, 'ft22.jpg', 'ft23.jpg')"></td>
+            <td><img src="ft24.jpg" width="120" height="120" onclick="smena(this, 'ft24.jpg', 'ft25.jpg')"></td>
+            <td><img src="ft26.jpg" width="120" height="120" onclick="smena(this, 'ft26.jpg', 'ft27.jpg')"></td>
+        </tr>
+    </table>
+
+    <script>
+        function smena(kartinka, img1, img2) {
+            if (kartinka.getAttribute('src') == img1) {
+                kartinka.src = img2;
+            } else {
+                kartinka.src = img1;
+            }
+        }
+    </script>
+
+</body>
+</html>
